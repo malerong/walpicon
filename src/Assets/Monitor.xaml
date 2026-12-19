@@ -1,0 +1,77 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Walpicon.Controls">
+    <DrawingBrush x:Key="DotGrid" Viewport="0,0,14,14" ViewportUnits="Absolute" TileMode="Tile">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H14 V14 H0Z"/>
+                <GeometryDrawing Brush="#558FA5FD">
+                    <GeometryDrawing.Geometry><EllipseGeometry Center="7,7" RadiusX="0.9" RadiusY="0.9"/></GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <LinearGradientBrush x:Key="Metal" StartPoint="0,0" EndPoint="0.5,1">
+        <GradientStop Color="#DEE8FF" Offset="0"/>
+        <GradientStop Color="#9FAFF7" Offset="0.44"/>
+        <GradientStop Color="#6C77BD" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Wallpaper" StartPoint="0.25,0" EndPoint="0.72,1">
+        <GradientStop Color="#193474" Offset="0"/>
+        <GradientStop Color="#376CF3" Offset="0.48"/>
+        <GradientStop Color="#9B84FF" Offset="1"/>
+    </LinearGradientBrush>
+    <DataTemplate x:Key="Monitor">
+        <Viewbox>
+            <Canvas Width="284" Height="172">
+                <Ellipse Width="246" Height="26" Canvas.Left="19" Canvas.Top="139">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#94070722" Offset="0"/>
+                            <GradientStop Color="#00070722" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Path Fill="{StaticResource Metal}" Data="M128,120 L158,120 L162,148 L124,148Z"/>
+                <Rectangle Canvas.Left="100" Canvas.Top="147" Width="86" Height="6" RadiusX="3" RadiusY="3" Fill="{StaticResource Metal}"/>
+                <Rectangle Canvas.Left="44" Canvas.Top="14" Width="198" Height="117" RadiusX="11" RadiusY="11" Fill="{StaticResource Metal}"/>
+                <Rectangle Canvas.Left="46" Canvas.Top="16" Width="194" Height="112" RadiusX="9" RadiusY="9" Fill="#151C38"/>
+                <Canvas Canvas.Left="51" Canvas.Top="21" Width="184" Height="102" Background="{StaticResource Wallpaper}">
+                    <Canvas.Clip><RectangleGeometry Rect="0,0,184,102" RadiusX="5" RadiusY="5"/></Canvas.Clip>
+                    <Path Data="M-5,95 C60,92 80,16 139,20 Q168,23 190,-14 L190,112 H-5Z">
+                        <Path.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0.45,1">
+                                <GradientStop Color="#78F4FF" Offset="0.21"/>
+                                <GradientStop Color="#588DFF" Offset="0.58"/>
+                                <GradientStop Color="#3340DD" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Path Data="M-8,108 C81,57 87,89 127,56 Q157,30 192,42 V111Z">
+                        <Path.Fill>
+                            <LinearGradientBrush StartPoint="0,0.2" EndPoint="0.47,1">
+                                <GradientStop Color="#EBD6FF" Offset="0"/>
+                                <GradientStop Color="#9A7BFF" Offset="0.6"/>
+                                <GradientStop Color="#4441BD" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Path Data="M54,105 Q92,75 127,81 Q156,85 187,59 V109Z" Fill="#55432BBD"/>
+                    <local:HeroIcons Width="184" Height="102" HiddenIcons="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}">
+                        <Path Fill="#FFDC80" Data="M11,11 h6 l2,2 h7 v10 h-15Z"/>
+                        <Rectangle Canvas.Left="11" Canvas.Top="15" Width="15" Height="9" RadiusX="1" RadiusY="1" Fill="#FFF1A3"/>
+                        <Rectangle Canvas.Left="12" Canvas.Top="34" Width="12" Height="15" RadiusX="2" RadiusY="2" Fill="#E3EEFF"/>
+                        <Path Stroke="#6591E5" StrokeThickness="1.5" Data="M14,39 h8 M14,42 h6"/>
+                        <Rectangle Canvas.Left="11" Canvas.Top="59" Width="15" Height="15" RadiusX="4" RadiusY="4" Fill="#67F1CE"/>
+                    </local:HeroIcons>
+                </Canvas>
+                <Border Canvas.Left="207" Canvas.Top="90" Width="52" Height="52" CornerRadius="15"
+                        BorderThickness="1.5" BorderBrush="#AFD7DFFF" Background="#EA424DB7">
+                    <Path Stroke="#F5F7FF" StrokeThickness="3.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" Data="M12,23 A13,13 0 1 1 15,33 M12,14 V23 H21"/>
+                </Border>
+                <Path Fill="#A9BDFF" Data="M22,36 Q24,47 33,48 Q24,50 22,60 Q20,50 11,48 Q20,47 22,36Z M258,31 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2Z"/>
+            </Canvas>
+        </Viewbox>
+    </DataTemplate>
+</ResourceDictionary>

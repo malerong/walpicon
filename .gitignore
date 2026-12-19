@@ -1,0 +1,17 @@
+# .NET and IDE output
+.build/
+[Bb]in/
+[Oo]bj/
+TestResults/
+.vs/
+dist/
+*.user
+*.suo
+
+# Local data and diagnostics
+Walpicon.Data/
+*.log
+*.log.1
+*.tmp
+.env
+.env.*

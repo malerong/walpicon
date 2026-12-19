@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF initializes DPI awareness from the manifest before the WinForms tray exists. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Walpicon.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <RollForward>LatestMajor</RollForward>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PublishDir>$(MSBuildProjectDirectory)\..\dist\</PublishDir>
+    <Version>1.5.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Notices/*.txt" />
+    <Resource Include="Assets\Walpicon.ico" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" GeneratePathProperty="true" />
+  </ItemGroup>
+  <!-- The SDK only supports whole-bundle compression for self-contained apps.
+       Keep the original WPF-UI assembly compressed as a managed resource instead. -->
+  <Target Name="PackWpfUi" BeforeTargets="AssignTargetPaths" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <UiFolder>$(IntermediateOutputPath)UiLibrary</UiFolder>
+      <UiArchive>$(IntermediateOutputPath)Wpf.Ui.zip</UiArchive>
+    </PropertyGroup>
+    <Copy SourceFiles="$(PkgWPF-UI)\lib\net8.0-windows7.0\Wpf.Ui.dll" DestinationFolder="$(UiFolder)" />
+    <ZipDirectory SourceDirectory="$(UiFolder)" DestinationFile="$(UiArchive)" Overwrite="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(UiArchive)" LogicalName="Walpicon.Wpf.Ui.zip" />
+    </ItemGroup>
+  </Target>
+  <Target Name="OmitUncompressedWpfUi" AfterTargets="PrepareForBundle" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="'%(FilesToBundle.RelativePath)' == 'Wpf.Ui.dll'" />
+    </ItemGroup>
+  </Target>
+</Project>

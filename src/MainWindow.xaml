@@ -1,0 +1,246 @@
+<ui:FluentWindow x:Class="Walpicon.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:Walpicon.Controls"
+    Typography.NumeralAlignment="Tabular"
+    Title="Walpicon" Icon="Assets/Walpicon.ico" Width="796" Height="768"
+    MinWidth="660" MinHeight="540" WindowStartupLocation="CenterScreen"
+    WindowBackdropType="Acrylic" Background="Transparent" Foreground="#E2E8F4" FontFamily="Segoe UI" FontSize="14"
+    ExtendsContentIntoTitleBar="True" TextOptions.TextFormattingMode="Display"
+    UseLayoutRounding="True" Closing="WindowClosing">
+    <Grid Background="{StaticResource WindowTint}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ui:TitleBar Title="Walpicon" Background="Transparent">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="Assets/Walpicon.ico" Width="17" Height="17"/>
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="28,10,28,18" MaxWidth="1100">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,18">
+                    <TextBlock Text="Рабочий стол" FontSize="28" FontWeight="SemiBold" Foreground="White"/>
+                    <Border Background="#166DE7BD" BorderThickness="1" BorderBrush="#296DE7BD" CornerRadius="14" Padding="11,5" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" x:Name="ModeBadge">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Fill="#63E5B5" Width="7" Height="7" Margin="0,0,8,0" x:Name="ModeDot"/>
+                            <TextBlock Text="Автоподстановка включена" FontSize="12" Foreground="#8BE9C7" x:Name="ModeText"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Grid.Row="1" Style="{StaticResource Panel}" CornerRadius="16" Padding="18,14"
+                        Background="{StaticResource HeroSurface}">
+                    <Grid>
+                        <Rectangle RadiusX="15" RadiusY="15" Margin="-18,-14">
+                            <Rectangle.Fill>
+                                <RadialGradientBrush Center=".82,.12" GradientOrigin=".82,.12" RadiusX=".51" RadiusY="1.25">
+                                    <GradientStop Color="#3E9491FF" Offset="0"/>
+                                    <GradientStop Color="#007A89FF" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Rectangle Fill="{StaticResource DotGrid}" Margin="0,-8,-12,-8" Width="320" HorizontalAlignment="Right">
+                            <Rectangle.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="Transparent" Offset="0"/><GradientStop Color="White" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="64*"/><ColumnDefinition Width="36*"/></Grid.ColumnDefinitions>
+                            <StackPanel Margin="4,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ScreenCount" Foreground="{StaticResource Hint}" FontSize="14"/>
+                                <TextBlock x:Name="Resolution" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"
+                                           FontSize="25" Margin="0,2,0,18" Foreground="White"/>
+                                <WrapPanel>
+                                    <ui:Button Style="{StaticResource ActionButton}" Click="SaveClick" x:Name="SaveButton" Content="Сохранить вручную"
+                                               Appearance="Primary" Icon="{ui:SymbolIcon Save24}" Padding="13,9"
+                                               Background="#AFC6FF" Foreground="#101B3B" FontWeight="SemiBold"
+                                               BorderThickness="1" BorderBrush="#C4D7FF" Margin="0,0,9,0" Height="38"/>
+                                    <ui:Button Style="{StaticResource ActionButton}" Click="WallpaperClick" x:Name="WallpaperButton" Padding="12,8" Height="38"
+                                               Background="#254B68AB" BorderBrush="{StaticResource GlassEdge}"
+                                               AutomationProperties.AcceleratorKey="Ctrl+Alt+H">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon x:Name="WallpaperIcon" Symbol="EyeOff20" FontSize="17" Margin="0,0,8,0"/>
+                                            <TextBlock x:Name="WallpaperLabel" Text="Чистые обои" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </ui:Button>
+                                </WrapPanel>
+                            </StackPanel>
+                            <ContentControl x:Name="HeroMonitor" Grid.Column="1" ContentTemplate="{StaticResource Monitor}" Content="Preview"
+                                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Height="146"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Row="2">
+                    <Border x:Name="ArrangeWarning" Visibility="Collapsed" CornerRadius="10" Margin="0,14,0,0"
+                            Background="#18FFC460" BorderBrush="#40FFC460" BorderThickness="1" Padding="14,10">
+                        <DockPanel>
+                            <ui:SymbolIcon Symbol="Warning20" Foreground="#FFD18A" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="ArrangeMessage" TextWrapping="Wrap" Foreground="#FFDBA8" FontSize="13"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                        </DockPanel>
+                    </Border>
+                    <Grid Margin="0,20,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Профили" Style="{StaticResource SectionTitle}"/>
+                            <Border CornerRadius="10" VerticalAlignment="Center" Background="#14FFFFFF" Margin="9,2,0,0" Padding="8,1">
+                                <TextBlock x:Name="ProfileCount" FontSize="12" Foreground="{StaticResource Hint}"/>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <ui:Button Style="{StaticResource IconButton}" Click="OpenFolder" Icon="{ui:SymbolIcon FolderOpen20}" ToolTip="Открыть папку профилей"
+                                       AutomationProperties.Name="Открыть папку профилей" Appearance="Transparent" Width="36" Height="34"/>
+                            <ui:Button Style="{StaticResource ActionButton}" x:Name="RestoreButton" Click="RestoreClick"
+                                       Margin="9,0,0,0" Height="34" Width="184">
+                                <Grid>
+                                    <StackPanel x:Name="ApplyContent" Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <ui:SymbolIcon Symbol="ArrowSync20" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="ApplyLabel" Text="Применить профиль"/>
+                                    </StackPanel>
+                                    <StackPanel x:Name="SuccessContent" Orientation="Horizontal" HorizontalAlignment="Center" Opacity="0">
+                                        <TextBlock Text="Применено" Foreground="#9BF5D8" FontWeight="SemiBold"/>
+                                        <Path x:Name="CheckMark" Stroke="#8DFFCE" StrokeThickness="2" StrokeLineJoin="Round"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center"
+                                              Margin="9,0,0,0" Data="M1,6 L5,10 L14,1" RenderTransformOrigin=".5,.5">
+                                            <Path.RenderTransform><ScaleTransform ScaleX="0" ScaleY="0"/></Path.RenderTransform>
+                                        </Path>
+                                    </StackPanel>
+                                </Grid>
+                            </ui:Button>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <Grid Grid.Row="3">
+                    <Border x:Name="Empty" Style="{StaticResource Panel}" MinHeight="102" Padding="18,14">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Desktop24" FontSize="30" Foreground="{StaticResource Accent}" Margin="0,0,16,0"/>
+                            <StackPanel>
+                                <TextBlock Text="Пока нет профилей" FontSize="15" FontWeight="SemiBold"/>
+                                <TextBlock Text="Расставьте значки и нажмите «Сохранить вручную»." Foreground="{StaticResource Hint}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <ListBox x:Name="Profiles" Background="Transparent" BorderThickness="0" Padding="0" MaxHeight="248" Margin="0,-4"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             SelectionChanged="SelectionChanged" PreviewKeyDown="ProfileKeyDown" AutomationProperties.Name="Профили">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <EventSetter Event="MouseDoubleClick" Handler="ProfileDoubleClick"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <local:MotionFrame x:Name="Row" Background="{StaticResource GlassSurface}" CornerRadius="12" Margin="0,4"
+                                                               BorderThickness="1" BorderBrush="{StaticResource GlassEdge}" Cursor="Hand">
+                                                <Grid>
+                                                    <Border x:Name="Glow" CornerRadius="11" IsHitTestVisible="False"/>
+                                                    <Border x:Name="Rim" CornerRadius="12" Margin="-1" BorderThickness="1" IsHitTestVisible="False"/>
+                                                    <Border x:Name="Stripe" CornerRadius="2" Height="28" Width="3" HorizontalAlignment="Left"/>
+                                                    <Border Padding="18,14"><ContentPresenter/></Border>
+                                                </Grid>
+                                            </local:MotionFrame>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Glow" Property="Background" Value="#0BADC5FF"/>
+                                                    <Setter TargetName="Stripe" Property="Background" Value="#A7BDFF"/>
+                                                </Trigger>
+                                                <DataTrigger Binding="{Binding Applied}" Value="True">
+                                                    <Setter TargetName="Glow" Property="Background" Value="{StaticResource ActiveLight}"/>
+                                                    <Setter TargetName="Rim" Property="BorderBrush" Value="{StaticResource ActiveEdge}"/>
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ToolTip="{Binding Details}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/><ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border BorderBrush="#607BAB" BorderThickness="1" CornerRadius="6" Margin="0,0,16,0"
+                                            VerticalAlignment="Center" IsHitTestVisible="False">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#11223E" Offset="0"/>
+                                                <GradientStop Color="#151A32" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <local:ProfileMap Width="54" Height="34"
+                                            Highlight="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold" FontSize="16" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource Hint}" Margin="0,4,0,0" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <Border x:Name="Badge" Grid.Column="2" VerticalAlignment="Center" Margin="12,0" CornerRadius="12">
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon x:Name="AppliedCheck" Symbol="Checkmark16" Foreground="{StaticResource Accent}"
+                                                           FontSize="14" Margin="0,0,5,0" Visibility="Collapsed"/>
+                                            <TextBlock x:Name="BadgeText" Text="{Binding Badge}" Foreground="{StaticResource Hint}" FontSize="13"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ui:Button Style="{StaticResource IconButton}" Grid.Column="3" Appearance="Transparent" Icon="{ui:SymbolIcon Delete20}"
+                                               ToolTip="Удалить профиль" AutomationProperties.Name="Удалить профиль"
+                                               Width="36" Click="DeleteClick"/>
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Applied}" Value="True">
+                                        <Setter TargetName="Badge" Property="Background" Value="#1B94B7FF"/>
+                                        <Setter TargetName="Badge" Property="Padding" Value="10,4"/>
+                                        <Setter TargetName="AppliedCheck" Property="Visibility" Value="Visible"/>
+                                        <Setter TargetName="BadgeText" Property="Foreground" Value="{StaticResource Accent}"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+                <StackPanel Grid.Row="4" Margin="0,22,0,0">
+                    <TextBlock Text="Настройки" Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/>
+                    <Border Style="{StaticResource Panel}" Padding="18,0">
+                        <StackPanel>
+                            <Grid Margin="0,14">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:SymbolIcon Symbol="ArrowSync20" FontSize="21" Foreground="{StaticResource Accent}" Margin="0,0,16,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Автоподстановка под экран" FontWeight="SemiBold" Foreground="#E2E8F4"/>
+                                        <TextBlock Text="Через 1,5 с после изменения конфигурации экранов" FontSize="13"
+                                                   Foreground="{StaticResource Hint}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <ui:ToggleSwitch x:Name="Auto" OnContent="" OffContent="" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                 Click="AutoClick" AutomationProperties.Name="Автоподстановка под экран"/>
+                            </Grid>
+                            <Border Height="1" Background="#16FFFFFF"/>
+                            <CheckBox x:Name="StartWithWindows" Foreground="#E2E8F4" Click="StartupClick" Content="Запускать вместе с Windows" Margin="0,10"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="#5010141F" Padding="28,10" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0">
+            <DockPanel>
+                <ui:Button Style="{StaticResource ActionButton}" DockPanel.Dock="Right" x:Name="UndoButton" Content="Отменить переключение" Click="UndoClick"
+                           Visibility="Collapsed" Padding="10,4" Margin="12,0,0,0" FontSize="12"/>
+                <ui:SymbolIcon x:Name="StatusIcon" Symbol="Info20" FontSize="16" Foreground="{StaticResource Hint}" Margin="0,0,9,0"/>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{StaticResource Hint}" FontSize="13" VerticalAlignment="Center"
+                           Text="При закрытии окна Walpicon останется в трее." AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</ui:FluentWindow>
